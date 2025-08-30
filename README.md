@@ -52,3 +52,4 @@ python manage.py runserver
 ## Notas CKEditor
 
 Este proyecto usa `django-ckeditor` solo para el campo enriquecido. Si no quieres usarlo, puedes cambiar `RichTextField` por `TextField`.
+# playground_finalsh
