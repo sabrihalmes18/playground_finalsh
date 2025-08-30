@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Enviados</h1>
+<p><a class="btn" href="{% url 'compose' %}">Nuevo mensaje</a> | <a class="btn" href="{% url 'inbox' %}">Entrada</a></p>
+{% if messages_list %}
+<ul class="list">
+    {% for m in messages_list %}
+    <li>
+        <a href="{% url 'message_detail' m.pk %}">
+            <strong>{{ m.subject }}</strong>
+            <br>Para: {{ m.to_user.username }} · {{ m.sent_at|date:"d/m/Y H:i" }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No hay mensajes enviados.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ message.subject }}</h1>
+<p><strong>De:</strong> {{ message.from_user.username }} · <strong>Para:</strong> {{ message.to_user.username }}</p>
+<p><small>{{ message.sent_at|date:"d/m/Y H:i" }}</small></p>
+<article>{{ message.body|linebreaks }}</article>
+<p><a class="btn" href="{% url 'inbox' %}">Volver</a></p>
+{% endblock %}

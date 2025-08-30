@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Pages</h1>
+{% if pages %}
+    <ul class="card-list">
+        {% for p in pages %}
+        <li class="card">
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.subtitle }}</p>
+            <small>por {{ p.author.username }} · {{ p.created_at|date:"d/m/Y H:i" }}</small>
+            <div>
+                <a class="btn" href="{% url 'page_detail' slug=p.slug %}">Leer más</a>
+                {% if user == p.author %}
+                    <a class="btn" href="{% url 'page_update' slug=p.slug %}">Editar</a>
+                    <a class="btn danger" href="{% url 'page_delete' slug=p.slug %}">Borrar</a>
+                {% endif %}
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No hay páginas aún.</p>
+{% endif %}
+{% endblock %}
